@@ -405,8 +405,9 @@ cmake --build build
 ```
 
 `PROJECT_DEPS_DIR` must contain `wgpu-linux-x86_64-release/` (the extracted
-[wgpu-native release](https://github.com/gfx-rs/wgpu-native/releases)); the stb headers are bundled in `third_party/stb`
-(an `stb/` folder inside `PROJECT_DEPS_DIR` wins if you have one). GLFW is fetched by CMake. wgpu-native **v25.0.2.2 and
+[wgpu-native release](https://github.com/gfx-rs/wgpu-native/releases)); the three stb headers
+(`stb_truetype.h`, `stb_image.h`, `stb_image_write.h`) go in an `stb/` folder inside `PROJECT_DEPS_DIR`, for example a plain
+checkout of [nothings/stb](https://github.com/nothings/stb). `scripts/fetch-deps.sh` downloads both for you. GLFW is fetched by CMake. wgpu-native **v25.0.2.2 and
 newer** work: the GPU layer detects whether the headers use the old or the new `WGPUInstanceDescriptor` layout. The
 default is **v29.0.0.0** (`WGPU_TAG=... scripts/fetch-deps.sh` picks another).
 
@@ -509,8 +510,8 @@ files; a variable font renders as its thinnest weight.
 | --- | --- |
 | Install packages | Exactly the packages listed in the Ubuntu quick start, nothing else |
 | `bash -n scripts/*.sh` | The helper scripts at least parse |
-| `scripts/fetch-deps.sh` | wgpu-native is downloaded with retries and its SHA-256 verified; the result is cached |
-| Configure and build | Release build with Ninja; stb is bundled and GLFW is pinned to 3.4, so nothing moves under you |
+| `scripts/fetch-deps.sh` | wgpu-native and the stb headers (pinned commit) are downloaded with retries and SHA-256 verified; the result is cached |
+| Configure and build | Release build with Ninja; stb is pinned to a commit and GLFW to 3.4, so nothing moves under you |
 | Binary sanity check | The executable exists and every shared library it needs resolves |
 | Package and upload | `homeorhesis-linux-x86_64.tar.gz` (binary, fonts, examples, README) as a build artifact |
 | Smoke test *(informational)* | Starts the real app on software Vulkan under Xvfb, runs a DDoS scenario and checks that PNG, JPG and SVG exports are non-empty. It can never turn a good build red, because some runners have no usable software GPU. |
@@ -543,7 +544,6 @@ HOMEORHESIS_EXIT_AFTER_FRAMES=240 HOMEORHESIS_SCRIPT="template:3;run;term:attack
 | `src/ui/` | the immediate-mode widget kit, SDF renderer, text layout, theme |
 | `src/gpu/`, `src/window/` | wgpu-native and GLFW wrappers (v25 to v29) |
 | `src/process/supervisor.*` | starts and watches the real processes behind components |
-| `third_party/stb/` | bundled stb headers |
 | `tools/gen_readme_assets.py` | regenerates the animated SVGs in `assets/` |
 | `scripts/` | `fedora-setup.sh`, `fetch-deps.sh` |
 

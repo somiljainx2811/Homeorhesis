@@ -70,15 +70,11 @@ if(NOT EXISTS "${WGPU_NATIVE_INCLUDE_DIR}/wgpu.h")
     message(FATAL_ERROR "wgpu.h not found at ${WGPU_NATIVE_INCLUDE_DIR}/wgpu.h (expected ${WGPU_NATIVE_DIR})")
 endif()
 
-# stb: use the copy in the shared dependency folder if it is complete, otherwise the one bundled in third_party/.
-set(_stb_default "${CMAKE_SOURCE_DIR}/third_party/stb")
-if(EXISTS "${PROJECT_DEPS_DIR}/stb/stb_truetype.h" AND EXISTS "${PROJECT_DEPS_DIR}/stb/stb_image.h" AND EXISTS "${PROJECT_DEPS_DIR}/stb/stb_image_write.h")
-    set(_stb_default "${PROJECT_DEPS_DIR}/stb")
-endif()
-set(STB_DIR "${_stb_default}" CACHE PATH "Directory with stb_truetype.h, stb_image.h and stb_image_write.h")
+# stb: single-header libraries, expected in <PROJECT_DEPS_DIR>/stb (scripts/fetch-deps.sh or scripts/fedora-setup.sh fill it).
+set(STB_DIR "${PROJECT_DEPS_DIR}/stb" CACHE PATH "Directory with stb_truetype.h, stb_image.h and stb_image_write.h")
 foreach(_h stb_truetype.h stb_image.h stb_image_write.h)
     if(NOT EXISTS "${STB_DIR}/${_h}")
-        message(FATAL_ERROR "${_h} not found in ${STB_DIR}")
+        message(FATAL_ERROR "${_h} not found in ${STB_DIR}\nRun scripts/fetch-deps.sh (or scripts/fedora-setup.sh), or set -DSTB_DIR=/path/to/stb")
     endif()
 endforeach()
 

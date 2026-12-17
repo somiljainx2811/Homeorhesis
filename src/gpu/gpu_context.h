@@ -1,11 +1,9 @@
 // gpu_context.h - a wgpu-native surface tied to a GLFW window,
 // rendering an app-provided UI each frame.
 //
-// Built against wgpu-native v25.0.2.2 (see third_party/wgpu_native/README.md)
-// - the headers in third_party/wgpu_native/include/ are vendored
-// verbatim from that tag (webgpu.h from its exact pinned
-// webgpu-headers submodule commit), not hand-written, to avoid ABI
-// drift between the header and the prebuilt binary.
+// Built against wgpu-native v25.0.2.2 to v29 (see scripts/fetch-deps.sh)
+// - the wgpu headers come from PROJECT_DEPS_DIR (not vendored in this repository) and are used verbatim from the
+//   release, not hand-written, to avoid ABI drift between the header and the prebuilt binary.
 
 #ifndef HOMEORHESIS_GPU_GPU_CONTEXT_H
 #define HOMEORHESIS_GPU_GPU_CONTEXT_H
