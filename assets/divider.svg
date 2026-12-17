@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="10" viewBox="0 0 1000 10" role="img">
+<defs><linearGradient id="base" x1="0" x2="1"><stop offset="0" stop-color="#5468F0" stop-opacity="0"/><stop offset=".5" stop-color="#5468F0" stop-opacity=".55"/><stop offset="1" stop-color="#5468F0" stop-opacity="0"/></linearGradient><linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#8EA3FF" stop-opacity="0"/><stop offset=".5" stop-color="#8EA3FF"/><stop offset="1" stop-color="#8EA3FF" stop-opacity="0"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.sh{animation:slide 3.6s ease-in-out infinite}@keyframes slide{from{transform:translateX(0)}to{transform:translateX(1200px)}}</style>
+<rect x="0" y="4" width="1000" height="2" rx="1" fill="url(#base)"/><rect class="sh" x="-200" y="3" width="200" height="4" rx="2" fill="url(#shine)"/>
+</svg>

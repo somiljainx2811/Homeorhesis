@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  WGPU_TAG: v29.0.0.0
+
+jobs:
+  build:
+    name: Build (Ubuntu, Release)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install build packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config git curl unzip ca-certificates \
+            libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev
+
+      - name: Check shell scripts
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+
+      - name: Cache wgpu-native
+        id: wgpu-cache
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: wgpu-${{ env.WGPU_TAG }}-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Fetch wgpu-native
+        run: scripts/fetch-deps.sh "$GITHUB_WORKSPACE/.deps"
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPROJECT_DEPS_DIR="$GITHUB_WORKSPACE/.deps" \
+            -DHOMEORHESIS_WAYLAND=OFF
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Binary sanity check
+        run: |
+          test -x build/homeorhesis
+          ls -la build/homeorhesis build/src/assets/fonts
+          # every shared library the binary needs must resolve on this machine
+          if ldd build/homeorhesis | grep -q "not found"; then ldd build/homeorhesis; exit 1; fi
+
+      - name: Package
+        run: |
+          mkdir -p dist/homeorhesis
+          cp -r build/homeorhesis build/src build/examples dist/homeorhesis/ 2>/dev/null || true
+          cp README.md dist/homeorhesis/
+          tar -C dist -czf homeorhesis-linux-x86_64.tar.gz homeorhesis
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: homeorhesis-linux-x86_64
+          path: homeorhesis-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+      # Runs the real app on a software Vulkan driver, drives it with a debug script and checks that the PNG, JPG and
+      # SVG exporters produce files. Informational: some runners have no usable software GPU, and that must never
+      # turn a good build red.
+      - name: Smoke test (headless, informational)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb mesa-vulkan-drivers libvulkan1
+          export VK_ICD_FILENAMES="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -n1)"
+          export HOMEORHESIS_HOME="$RUNNER_TEMP/homeorhesis-home" HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOMEORHESIS_HOME" "$HOME"
+          out="$RUNNER_TEMP/smoke"; mkdir -p "$out"
+          cd build
+          HOMEORHESIS_EXIT_AFTER_FRAMES=240 \
+          HOMEORHESIS_SCRIPT="template:3;run;threats;term:attack ddos CDN;term:export $out/d.png;term:export $out/d.jpg;term:export $out/d.svg" \
+            timeout 120 xvfb-run -a -s "-screen 0 1600x1000x24" ./homeorhesis
+          ls -la "$out"
+          test -s "$out/d.png" && test -s "$out/d.jpg" && test -s "$out/d.svg"
+
+  release:
+    name: Publish release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: homeorhesis-linux-x86_64
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" homeorhesis-linux-x86_64.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="426" viewBox="0 0 1000 426" role="img">
+<defs></defs>
+<style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.dot{animation:pulse 2.4s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.65}to{opacity:1}}</style>
+<rect width="1000" height="426" rx="22" fill="#131419" stroke="#383C4A" stroke-width="1.5"/>
+<text x="500" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >What helps against what</text>
+<text x="500" y="60" text-anchor="middle" font-size="13" font-weight="400" fill="#A0A5B5" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >How the simulator models each defence. Filled = strong mitigation, ring = partial.</text>
+<text x="276.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Firewall / WAF</text>
+<text x="368.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >CDN</text>
+<text x="460.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Rate limit</text>
+<text x="552.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Autoscale</text>
+<text x="644.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >TLS link</text>
+<text x="736.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Retries</text>
+<text x="828.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Circuit breaker</text>
+<text x="920.0" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8EA3FF" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Load balancer</text>
+<rect x="20" y="118" width="960" height="34" rx="10" fill="#1A1C23"/>
+<text x="40" y="140" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >DDoS flood</text>
+<circle class="dot" cx="276.0" cy="135.0" r="7.5" fill="#3ED68C" style="animation-delay:0.00s"/>
+<circle class="dot" cx="368.0" cy="135.0" r="7.5" fill="#3ED68C" style="animation-delay:0.15s"/>
+<circle class="dot" cx="460.0" cy="135.0" r="7.5" fill="#3ED68C" style="animation-delay:0.30s"/>
+<circle class="dot" cx="552.0" cy="135.0" r="7.5" fill="#3ED68C" style="animation-delay:0.45s"/>
+<circle cx="644.0" cy="135.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="736.0" cy="135.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="828.0" cy="135.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="920.0" cy="135.0" r="6.5" fill="none" stroke="#3ED68C" stroke-width="2"/>
+<text x="40" y="174" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Slowloris</text>
+<circle class="dot" cx="276.0" cy="169.0" r="7.5" fill="#3ED68C" style="animation-delay:0.15s"/>
+<circle class="dot" cx="368.0" cy="169.0" r="7.5" fill="#3ED68C" style="animation-delay:0.30s"/>
+<circle class="dot" cx="460.0" cy="169.0" r="7.5" fill="#3ED68C" style="animation-delay:0.45s"/>
+<circle class="dot" cx="552.0" cy="169.0" r="7.5" fill="#3ED68C" style="animation-delay:0.60s"/>
+<circle cx="644.0" cy="169.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="736.0" cy="169.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="828.0" cy="169.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="920.0" cy="169.0" r="6.5" fill="none" stroke="#3ED68C" stroke-width="2"/>
+<rect x="20" y="186" width="960" height="34" rx="10" fill="#1A1C23"/>
+<text x="40" y="208" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >SQL injection</text>
+<circle class="dot" cx="276.0" cy="203.0" r="7.5" fill="#3ED68C" style="animation-delay:0.30s"/>
+<circle class="dot" cx="368.0" cy="203.0" r="7.5" fill="#3ED68C" style="animation-delay:0.45s"/>
+<circle cx="460.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="552.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="644.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="736.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="828.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="920.0" cy="203.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<text x="40" y="242" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Brute force</text>
+<circle class="dot" cx="276.0" cy="237.0" r="7.5" fill="#3ED68C" style="animation-delay:0.45s"/>
+<circle class="dot" cx="368.0" cy="237.0" r="7.5" fill="#3ED68C" style="animation-delay:0.60s"/>
+<circle class="dot" cx="460.0" cy="237.0" r="7.5" fill="#3ED68C" style="animation-delay:0.75s"/>
+<circle cx="552.0" cy="237.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="644.0" cy="237.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="736.0" cy="237.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="828.0" cy="237.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="920.0" cy="237.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<rect x="20" y="254" width="960" height="34" rx="10" fill="#1A1C23"/>
+<text x="40" y="276" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Man-in-the-middle</text>
+<circle cx="276.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="368.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="460.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="552.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle class="dot" cx="644.0" cy="271.0" r="7.5" fill="#3ED68C" style="animation-delay:1.20s"/>
+<circle cx="736.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="828.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="920.0" cy="271.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<text x="40" y="310" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Network partition</text>
+<circle cx="276.0" cy="305.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="368.0" cy="305.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="460.0" cy="305.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="552.0" cy="305.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="644.0" cy="305.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle class="dot" cx="736.0" cy="305.0" r="7.5" fill="#3ED68C" style="animation-delay:1.50s"/>
+<circle class="dot" cx="828.0" cy="305.0" r="7.5" fill="#3ED68C" style="animation-delay:1.65s"/>
+<circle class="dot" cx="920.0" cy="305.0" r="7.5" fill="#3ED68C" style="animation-delay:1.80s"/>
+<rect x="20" y="322" width="960" height="34" rx="10" fill="#1A1C23"/>
+<text x="40" y="344" text-anchor="start" font-size="14.5" font-weight="600" fill="#ECEEF4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Chaos / zone outage</text>
+<circle cx="276.0" cy="339.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="368.0" cy="339.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="460.0" cy="339.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle cx="552.0" cy="339.0" r="6.5" fill="none" stroke="#3ED68C" stroke-width="2"/>
+<circle cx="644.0" cy="339.0" r="2.5" fill="#6B7082" opacity=".6"/>
+<circle class="dot" cx="736.0" cy="339.0" r="7.5" fill="#3ED68C" style="animation-delay:1.65s"/>
+<circle class="dot" cx="828.0" cy="339.0" r="7.5" fill="#3ED68C" style="animation-delay:1.80s"/>
+<circle class="dot" cx="920.0" cy="339.0" r="7.5" fill="#3ED68C" style="animation-delay:1.95s"/>
+<text x="500" y="400" text-anchor="middle" font-size="12.5" font-weight="400" fill="#6B7082" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" >Combine them: the Secure edge template stacks CDN + WAF + load balancing in front of the origin.</text>
+</svg>
